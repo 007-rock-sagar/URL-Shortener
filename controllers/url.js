@@ -1,6 +1,7 @@
 const shortid = require("shortid"); // or: const { nanoid } = require("nanoid");
 const URL = require("../models/url");
-
+const path=require('path');
+const { all } = require("../routes/url");
 async function handleGenerateNewShortURL(req, res) {
   const body = req.body;
   if (!body.url) {
@@ -14,8 +15,11 @@ async function handleGenerateNewShortURL(req, res) {
     redirectURL: body.url,
     visitHistory: [],
   });
-
-  return res.json({ id: shortID });
+ //for html page
+ return res.render('home',{id:shortID})
+/* //we omit this json return
+ // return res.json({ id: shortID });
+ */
 }
 
 async function handlegetshortURL(req,res){
@@ -57,8 +61,23 @@ async function handlegetnoofclicks(req,res){
   });
 }
 
+//views ejs 
+async function handletestviewejs(req,res){
+   
+    
+   // const allurls=req.params.shortId;
+    const allurls=await URL.find({});
+    return res.render('hometest',{urls:allurls});
+}
+//static router 
+async function handlestaticRouter (req,res){
+    const allurls=await URL.find({});
+    return res.render('home',{urls:allurls});
+}
 module.exports = {
   handleGenerateNewShortURL,
   handlegetshortURL,
   handlegetnoofclicks,
+  handletestviewejs,
+  handlestaticRouter,
 };

@@ -1,13 +1,14 @@
 # URL Shortener
 
-A RESTful URL shortener service built with Node.js, Express, and MongoDB that generates short URLs, handles redirects, and tracks click analytics.
+A full-stack URL shortener built with Node.js, Express, MongoDB, and EJS that generates short URLs, handles redirects, tracks click analytics, and serves a server-side rendered UI.
 
-> **Status:** Work in Progress — features and UI are being actively added.
+> **Status:** Work in Progress — authentication and additional features are being actively added.
 
 ## Tech Stack
 
 - **Runtime:** Node.js
 - **Framework:** Express.js
+- **Templating Engine:** EJS
 - **Database:** MongoDB (via Mongoose)
 - **ID Generation:** `shortid`
 
@@ -16,23 +17,26 @@ A RESTful URL shortener service built with Node.js, Express, and MongoDB that ge
 ```text
 URL-shortner/
 ├── controllers/
-│   └── url.js          # Route handlers for generation, redirect, and analytics
-├── middlewares/        # Custom middlewares (upcoming)
+│   └── url.js            # Route handlers for generation, redirect, and analytics
+├── middlewares/          # Custom middlewares (upcoming)
 ├── models/
-│   └── url.js          # Mongoose schema for shortened URLs
+│   └── url.js            # Mongoose schema for shortened URLs
 ├── routes/
-│   └── url.js          # Express router definitions
-├── views/              # Frontend templates (upcoming)
-├── connect.js          # MongoDB connection helper
-├── index.js            # Application entry point
+│   ├── staticRouter.js   # Frontend page routes (/)
+│   └── url.js            # Backend API routes (/url)
+├── views/                # EJS templates for server-side rendering
+├── connect.js            # MongoDB connection helper
+├── index.js              # Application entry point
+├── LICENSE               # MIT License
 └── package.json
 ```
 
-## API Endpoints
+## Routes & API Endpoints
 
 | Method | Endpoint | Description | Request Body / Params |
 | :--- | :--- | :--- | :--- |
-| `POST` | `/url` | Generate a new short URL | `{ "url": "https://example.com" }` |
+| `GET` | `/` | Render the homepage UI (EJS) | — |
+| `POST` | `/url` | Generate a new short URL | `{ "url": "https://example.com" }` or form data |
 | `GET` | `/url/:shortId` | Redirect to the original URL & log visit | Path param: `shortId` |
 | `GET` | `/url/analytics/:shortId` | Get total clicks and visit timestamps | Path param: `shortId` |
 
@@ -65,6 +69,11 @@ The server will run at `http://localhost:8001`.
 
 ## Planned Updates
 
-- [ ] Server-side rendered UI (`views/`)
+- [x] Server-side rendered UI (`views/` with EJS)
 - [ ] User authentication & authorization (`middlewares/`)
 - [ ] Environment variable configuration (`.env`)
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
+````[cite: 4, 5, 6, 8]
