@@ -14,6 +14,7 @@ async function handleGenerateNewShortURL(req, res) {
     shortId: shortID, // Must match `shortId` in models/url.js!
     redirectURL: body.url,
     visitHistory: [],
+    createdBy:req.user._id,
   });
  //for html page
  return res.render('home',{id:shortID})
@@ -71,7 +72,8 @@ async function handletestviewejs(req,res){
 }
 //static router 
 async function handlestaticRouter (req,res){
-    const allurls=await URL.find({});
+     if(!req.user)return res.redirect('/login');
+    const allurls=await URL.find({createdBy:req.user._id});
     return res.render('home',{urls:allurls});
 }
 module.exports = {
