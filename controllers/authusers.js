@@ -32,9 +32,9 @@ if(!user){
    // return res.render("login").json("Invalid email or Password");
      return res.render("login",{error:"Invalid email or password"})
 }
-    const sessionId=uuidv4();
-    setUser(sessionId,user);
-    res.cookie("uid",sessionId);
+    //const sessionId=uuidv4();//we will use now tolkens jwt
+    const token=setUser(user);
+    res.cookie("uid",token);
     return res.redirect("/");
 
 }

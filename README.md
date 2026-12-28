@@ -1,8 +1,8 @@
 # URL Shortener
 
-A full-stack URL shortener built with Node.js, Express, MongoDB, and EJS featuring stateful session-based authentication, per-user URL scoping, instant redirects, and click analytics.
+A full-stack URL shortener built with Node.js, Express, MongoDB, and EJS featuring stateless JWT authentication, per-user URL scoping, instant redirects, and click analytics.
 
-> **Status:** Work in Progress — stateless JWT authentication and environment configuration are planned next.
+> **Status:** Work in Progress — authorization improvements and environment configuration are planned next.
 
 ## Tech Stack
 
@@ -10,7 +10,7 @@ A full-stack URL shortener built with Node.js, Express, MongoDB, and EJS featuri
 - **Framework:** Express.js
 - **Templating Engine:** EJS
 - **Database:** MongoDB (via Mongoose)
-- **Authentication:** Stateful sessions (`uuid` + `cookie-parser`)
+- **Authentication:** Stateless JWT (`jsonwebtoken` + `cookie-parser`)
 - **ID Generation:** `shortid`
 
 ## Project Structure
@@ -21,7 +21,7 @@ URL-shortner/
 │   ├── authusers.js      # User signup & login handlers
 │   └── url.js            # Short URL generation, redirect, and analytics
 ├── middlewares/
-│   └── auth.js           # Route protection & session verification middleware
+│   └── auth.js           # Route protection & JWT verification middleware
 ├── models/
 │   ├── url.js            # Mongoose schema for shortened URLs (linked to user)
 │   └── users.js          # Mongoose schema for registered users
@@ -30,7 +30,7 @@ URL-shortner/
 │   ├── staticRouter.js   # Frontend page routes (/, /login, /signup)
 │   └── url.js            # Backend API routes (/url)
 ├── services/
-│   └── auth.js           # In-memory session ID to user mapping
+│   └── auth.js           # JWT signing & verification logic
 ├── views/
 │   ├── home.ejs          # Main dashboard UI
 │   ├── login.ejs         # Login page
@@ -49,7 +49,7 @@ URL-shortner/
 | `GET` | `/signup` | Render user registration page | Public |
 | `GET` | `/login` | Render user login page | Public |
 | `POST` | `/user` | Register a new user | Public |
-| `POST` | `/user/login` | Authenticate user & set session cookie (`uid`) | Public |
+| `POST` | `/user/login` | Authenticate user & issue JWT cookie (`uid`) | Public |
 | `POST` | `/url` | Generate a new short URL | Authenticated |
 | `GET` | `/url/:shortId` | Redirect to original URL & log visit timestamp | Public |
 | `GET` | `/url/analytics/:shortId` | Get total clicks and visit history | Authenticated |
@@ -81,16 +81,17 @@ URL-shortner/
 
 The server will run at `http://localhost:8001`.
 
+> **Note:** The JWT signing secret is currently configured directly in `services/auth.js` for local development and will be migrated to `.env` in an upcoming update.
+
 ## Planned Updates
 
 - [x] Server-side rendered UI (`views/` with EJS)
-- [x] Stateful user authentication & per-user URL scoping (`middlewares/auth.js`, `services/auth.js`)
-- [ ] Stateless authentication (JWT)
-- [ ] Environment variable configuration (`.env`)
+- [x] User authentication & per-user URL scoping (`middlewares/auth.js`)
+- [x] Stateless authentication with JWT (`jsonwebtoken`)
+- [ ] Move JWT secret & MongoDB URI to environment variables (`.env`)
+- [ ] Role-based authorization & password hashing
 
 ## License
 
 This project is licensed under the [MIT License](LICENSE).
-````[cite: 5, 8, 9, 10]
-
----
+````[cite: 4, 5, 8, 9, 10]
