@@ -72,9 +72,14 @@ async function handletestviewejs(req,res){
 }
 //static router 
 async function handlestaticRouter (req,res){
-     if(!req.user)return res.redirect('/login');
+   // if(!req.user)return res.redirect('/login');
     const allurls=await URL.find({createdBy:req.user._id});
     return res.render('home',{urls:allurls});
+}
+
+async function handleAdminUrls(req,res){
+ const allurls=await URL.find({});
+ return res.render("home",{urls:allurls,})
 }
 module.exports = {
   handleGenerateNewShortURL,
@@ -82,4 +87,5 @@ module.exports = {
   handlegetnoofclicks,
   handletestviewejs,
   handlestaticRouter,
+  handleAdminUrls,
 };

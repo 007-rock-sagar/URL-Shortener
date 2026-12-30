@@ -21,7 +21,8 @@ const userRoute=require("./routes/authusers.js");
 const {}=require("./middlewares/auth.js");
 
 const { urlencoded } = require('body-parser');
-const {restrictTologgedinUseronly,checkauth} = require('./middlewares/auth.js');
+const {
+  checkForAuthentication,restrictTo,} = require('./middlewares/auth.js');
 const PORT=8001;
 
 connectToMongoose('mongodb://127.0.0.1:27017/short-url') .then(() => console.log('MongoDB connected'));
@@ -33,10 +34,10 @@ app.set("views",path.resolve("./views"));
 app.use(express.json());
 app.use(express.urlencoded({ extended:false}))
 app.use(cookieparser());
-
-app.use("/url",restrictTologgedinUseronly,urlRoute);
+app.use(checkForAuthentication);
+app.use("/url",restrictTo(["NORMAL","ADMIN"]),urlRoute);
 // because / is the standard convention for frontend web pages (like the homepage /, /login, and /signup), whereas /url groups your backend API actions (POST /url).
-app.use('/',checkauth,staticRoute);
+app.use('/',staticRoute);
 
 app.use('/user',userRoute);
 

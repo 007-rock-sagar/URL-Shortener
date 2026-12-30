@@ -4,6 +4,7 @@ const User = require("../models/users.js");
 const {setUser}=require("../services/auth.js");
 
 const path=require('path');
+const { clear } = require('console');
 
 async function handleUserSignup(req, res) {
   const { name, email, password } = req.body;
@@ -34,7 +35,8 @@ if(!user){
 }
     //const sessionId=uuidv4();//we will use now tolkens jwt
     const token=setUser(user);
-    res.cookie("uid",token);
+  res.cookie("uid",token,);//wwe will make response now
+ if (req.is("application/json")) return res.json({ token });
     return res.redirect("/");
 
 }
